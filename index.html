@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#8B1A1A">
+  <title>甄嬛传人格测试 ZHTI｜你是后宫里的哪位？</title>
+  <meta name="description" content="24题测出你的宫斗人格。你是真·大女主，还是痴情工具人？">
+  <meta property="og:title" content="甄嬛传人格测试 ZHTI">
+  <meta property="og:description" content="24题测出你是后宫里的谁">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 装饰纹样 -->
+  <div class="bg-decor"></div>
+
+  <!-- 首页 -->
+  <section id="screen-welcome" class="screen active">
+    <div class="container">
+      <div class="seal">甄嬛传<br>人格</div>
+      <h1 class="title">你是后宫里的<br>哪一位？</h1>
+      <p class="subtitle">ZHTI · 甄嬛传人格指标</p>
+      <div class="intro">
+        <p>24 道题，5 分钟</p>
+        <p>测出你的宫斗定位与角色人格</p>
+        <p>从真·大女主到痴情工具人</p>
+        <p>看看你到底是谁</p>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">开始测试</button>
+      <p class="footnote">娱乐性质 · 请勿上纲上线</p>
+    </div>
+  </section>
+
+  <!-- 答题页 -->
+  <section id="screen-quiz" class="screen">
+    <div class="container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-text" id="progress-text">1 / 24</div>
+      <div class="question-card">
+        <div class="question-num" id="question-num">第一题</div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options" id="options"></div>
+      </div>
+      <button class="btn-back" onclick="prevQuestion()" id="btn-back">← 上一题</button>
+    </div>
+  </section>
+
+  <!-- 结果页 -->
+  <section id="screen-result" class="screen">
+    <div class="container">
+      <!-- 可截图的海报卡片 -->
+      <div id="result-card" class="result-card">
+        <div class="card-header">
+          <div class="card-seal">宫</div>
+          <div class="card-title">甄嬛传人格测试</div>
+          <div class="card-code" id="card-code">HYQG</div>
+        </div>
+        <div class="card-body">
+          <div class="card-emoji" id="card-emoji">👑</div>
+          <div class="card-name" id="card-name">钮祜禄·甄嬛</div>
+          <div class="card-role" id="card-role">真·大女主</div>
+          <div class="card-quote" id="card-quote">——</div>
+          <div class="card-short" id="card-short"></div>
+          <div class="card-tags" id="card-tags"></div>
+          <div class="card-survival" id="card-survival">
+            <div class="survival-label">宫斗存活率</div>
+            <div class="survival-bar">
+              <div class="survival-fill" id="survival-fill"></div>
+            </div>
+            <div class="survival-num" id="survival-num">0%</div>
+          </div>
+          <div class="card-bars" id="card-bars"></div>
+          <div class="card-pair">
+            <div class="pair-item">
+              <div class="pair-label">本命 CP</div>
+              <div class="pair-value" id="card-cp">——</div>
+            </div>
+            <div class="pair-item">
+              <div class="pair-label">天敌克星</div>
+              <div class="pair-value" id="card-rival">——</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="qr-block">
+            <div id="qr-code"></div>
+            <div class="qr-text">扫码测你的</div>
+          </div>
+          <div class="card-site" id="card-site">zhti.fun</div>
+        </div>
+      </div>
+
+      <div class="result-desc">
+        <h3>完整分析</h3>
+        <p id="result-desc-text"></p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" onclick="saveCard()">保存海报图</button>
+        <button class="btn btn-secondary" onclick="copyLink()">复制分享链接</button>
+        <button class="btn btn-ghost" onclick="restart()">重新测试</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- 海报生成临时画布 -->
+  <div id="card-preview-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-hint">长按图片保存 / 右键另存为</div>
+      <img id="card-preview-img" alt="你的甄嬛传人格卡">
+      <button class="btn btn-ghost" onclick="closePreview()">关闭</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
